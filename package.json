@@ -1,0 +1,33 @@
+{
+  "name": "yt",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "build": "tsc --noEmit",
+    "render:intro": "remotion render ElevioIntro renders/elevio-intro.mp4",
+    "render:outro": "remotion render ElevioOutro renders/elevio-outro.mp4",
+    "render:transition": "remotion render ElevioHookTransition renders/elevio-hook-transition.mp4",
+    "render:lower-third": "remotion render ElevioLowerThird renders/elevio-lower-third.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png",
+    "render:nudge": "remotion render ElevioSubscribeNudge renders/elevio-subscribe-nudge.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

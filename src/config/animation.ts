@@ -50,13 +50,12 @@ export const TIMING = {
     exitStart: 125,
   },
   final: {
-    mainSceneDuration: 240, // 8s @ 30fps (hosts lowerThird + subscribeNudge overlays)
-    lowerThirdOffset: 15,
-    subscribeNudgeOffset: 75,
-    durationInFrames:
-      240 + // intro
-      75 + // hookTransition
-      240 + // mainScene
-      300, // outro
+    durationInFrames: 150, // 5s @ 30fps single-scene sting
+    fadeInFrames: 12,
+    crestStart: 8,
+    taglineStart: 28,
+    lowerThirdStart: 20,
+    subscribeStart: 40,
+    fadeOutStart: 132,
   },
 } as const;

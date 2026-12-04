@@ -1,7 +1,7 @@
 export const BRAND = {
-  name: 'AETHER',
-  tagline: 'Explore the unseen. Build the future.',
-  handle: '@AETHER',
+  name: 'ELEVIO',
+  tagline: '',
+  handle: '@ELEVIO',
   colors: {
     deepBlack: '#070B14',
     charcoal: '#0F172A',
@@ -23,5 +23,6 @@ export const BRAND = {
   },
   assets: {
     philosopher: 'assets/branding/philosopher.jpg',
+    profile: 'assets/branding/profile.jpg',
   },
 } as const;

@@ -6,14 +6,9 @@ export const RESOLUTIONS = {
 } as const;
 
 export const COMPOSITIONS = {
-  MasterVideo: {
-    id: 'AetherMasterVideo',
-    durationInFrames:
-      TIMING.intro.durationInFrames +
-      TIMING.hookTransition.durationInFrames +
-      TIMING.lowerThird.durationInFrames +
-      TIMING.subscribeNudge.durationInFrames +
-      TIMING.outro.durationInFrames,
+  FinalVideo: {
+    id: 'FinalVideo',
+    durationInFrames: TIMING.final.durationInFrames,
     fps: FPS,
     ...RESOLUTIONS.hd1080,
   },

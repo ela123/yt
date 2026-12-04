@@ -49,4 +49,14 @@ export const TIMING = {
     bellRingFrame: 78,
     exitStart: 125,
   },
+  final: {
+    mainSceneDuration: 240, // 8s @ 30fps (hosts lowerThird + subscribeNudge overlays)
+    lowerThirdOffset: 15,
+    subscribeNudgeOffset: 75,
+    durationInFrames:
+      240 + // intro
+      75 + // hookTransition
+      240 + // mainScene
+      300, // outro
+  },
 } as const;

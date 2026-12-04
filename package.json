@@ -7,7 +7,7 @@
     "dev": "remotion studio",
     "studio": "remotion studio",
     "build": "tsc --noEmit",
-    "render": "remotion render AetherMasterVideo renders/aether-final.mp4",
+    "render": "remotion render FinalVideo out/final.mp4 --codec=h264",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

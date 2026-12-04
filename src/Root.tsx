@@ -6,20 +6,21 @@ import {MainOutro} from './compositions/MainOutro';
 import {HookTransition} from './compositions/HookTransition';
 import {ChannelLowerThirdVideo} from './compositions/ChannelLowerThirdVideo';
 import {SubscribeNudgeVideo} from './compositions/SubscribeNudgeVideo';
-import {MasterVideo} from './compositions/MasterVideo';
+import {FinalVideo} from './compositions/FinalVideo';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Folder name="AETHER-1080p">
-        <Composition
-          id={COMPOSITIONS.MasterVideo.id}
-          component={MasterVideo}
-          durationInFrames={COMPOSITIONS.MasterVideo.durationInFrames}
-          fps={COMPOSITIONS.MasterVideo.fps}
-          width={COMPOSITIONS.MasterVideo.width}
-          height={COMPOSITIONS.MasterVideo.height}
-        />
+      <Composition
+        id={COMPOSITIONS.FinalVideo.id}
+        component={FinalVideo}
+        durationInFrames={COMPOSITIONS.FinalVideo.durationInFrames}
+        fps={COMPOSITIONS.FinalVideo.fps}
+        width={COMPOSITIONS.FinalVideo.width}
+        height={COMPOSITIONS.FinalVideo.height}
+      />
+
+      <Folder name="Parts-Preview">
         <Composition
           id={COMPOSITIONS.MainIntro.id}
           component={MainIntro}
@@ -65,10 +66,10 @@ export const RemotionRoot: React.FC = () => {
 
       <Folder name="AETHER-720p-Preview">
         <Composition
-          id={`${COMPOSITIONS.MasterVideo.id}-720p`}
-          component={MasterVideo}
-          durationInFrames={COMPOSITIONS.MasterVideo.durationInFrames}
-          fps={COMPOSITIONS.MasterVideo.fps}
+          id={`${COMPOSITIONS.FinalVideo.id}-720p`}
+          component={FinalVideo}
+          durationInFrames={COMPOSITIONS.FinalVideo.durationInFrames}
+          fps={COMPOSITIONS.FinalVideo.fps}
           width={RESOLUTIONS.hd720.width}
           height={RESOLUTIONS.hd720.height}
         />

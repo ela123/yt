@@ -6,32 +6,43 @@ export const RESOLUTIONS = {
 } as const;
 
 export const COMPOSITIONS = {
+  MasterVideo: {
+    id: 'AetherMasterVideo',
+    durationInFrames:
+      TIMING.intro.durationInFrames +
+      TIMING.hookTransition.durationInFrames +
+      TIMING.lowerThird.durationInFrames +
+      TIMING.subscribeNudge.durationInFrames +
+      TIMING.outro.durationInFrames,
+    fps: FPS,
+    ...RESOLUTIONS.hd1080,
+  },
   MainIntro: {
-    id: 'ElevioIntro',
+    id: 'AetherIntro',
     durationInFrames: TIMING.intro.durationInFrames,
     fps: FPS,
     ...RESOLUTIONS.hd1080,
   },
   MainOutro: {
-    id: 'ElevioOutro',
+    id: 'AetherOutro',
     durationInFrames: TIMING.outro.durationInFrames,
     fps: FPS,
     ...RESOLUTIONS.hd1080,
   },
   HookTransition: {
-    id: 'ElevioHookTransition',
+    id: 'AetherHookTransition',
     durationInFrames: TIMING.hookTransition.durationInFrames,
     fps: FPS,
     ...RESOLUTIONS.hd1080,
   },
   ChannelLowerThird: {
-    id: 'ElevioLowerThird',
+    id: 'AetherLowerThird',
     durationInFrames: TIMING.lowerThird.durationInFrames,
     fps: FPS,
     ...RESOLUTIONS.hd1080,
   },
   SubscribeNudge: {
-    id: 'ElevioSubscribeNudge',
+    id: 'AetherSubscribeNudge',
     durationInFrames: TIMING.subscribeNudge.durationInFrames,
     fps: FPS,
     ...RESOLUTIONS.hd1080,

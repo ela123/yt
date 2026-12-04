@@ -7,11 +7,7 @@
     "dev": "remotion studio",
     "studio": "remotion studio",
     "build": "tsc --noEmit",
-    "render:intro": "remotion render ElevioIntro renders/elevio-intro.mp4",
-    "render:outro": "remotion render ElevioOutro renders/elevio-outro.mp4",
-    "render:transition": "remotion render ElevioHookTransition renders/elevio-hook-transition.mp4",
-    "render:lower-third": "remotion render ElevioLowerThird renders/elevio-lower-third.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png",
-    "render:nudge": "remotion render ElevioSubscribeNudge renders/elevio-subscribe-nudge.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png",
+    "render": "remotion render AetherMasterVideo renders/aether-final.mp4",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

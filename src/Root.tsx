@@ -6,11 +6,20 @@ import {MainOutro} from './compositions/MainOutro';
 import {HookTransition} from './compositions/HookTransition';
 import {ChannelLowerThirdVideo} from './compositions/ChannelLowerThirdVideo';
 import {SubscribeNudgeVideo} from './compositions/SubscribeNudgeVideo';
+import {MasterVideo} from './compositions/MasterVideo';
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Folder name="ELEVIO-1080p">
+      <Folder name="AETHER-1080p">
+        <Composition
+          id={COMPOSITIONS.MasterVideo.id}
+          component={MasterVideo}
+          durationInFrames={COMPOSITIONS.MasterVideo.durationInFrames}
+          fps={COMPOSITIONS.MasterVideo.fps}
+          width={COMPOSITIONS.MasterVideo.width}
+          height={COMPOSITIONS.MasterVideo.height}
+        />
         <Composition
           id={COMPOSITIONS.MainIntro.id}
           component={MainIntro}
@@ -54,7 +63,15 @@ export const RemotionRoot: React.FC = () => {
         />
       </Folder>
 
-      <Folder name="ELEVIO-720p-Preview">
+      <Folder name="AETHER-720p-Preview">
+        <Composition
+          id={`${COMPOSITIONS.MasterVideo.id}-720p`}
+          component={MasterVideo}
+          durationInFrames={COMPOSITIONS.MasterVideo.durationInFrames}
+          fps={COMPOSITIONS.MasterVideo.fps}
+          width={RESOLUTIONS.hd720.width}
+          height={RESOLUTIONS.hd720.height}
+        />
         <Composition
           id={`${COMPOSITIONS.MainIntro.id}-720p`}
           component={MainIntro}

@@ -7,7 +7,8 @@
     "dev": "remotion studio",
     "studio": "remotion studio",
     "build": "tsc --noEmit",
-    "render": "remotion render Sting out/sting.mp4 --codec=h264",
+    "render": "remotion render Sting out/elevio-sting.mp4 --codec=h264",
+    "render:vertical": "remotion render StingVertical out/elevio-sting-vertical.mp4 --codec=h264",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

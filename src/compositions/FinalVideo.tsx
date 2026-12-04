@@ -22,7 +22,7 @@ export const FinalVideo: React.FC = () => {
     lowerThirdStart,
     subscribeStart,
     fadeOutStart,
-  } = TIMING.final;
+  } = TIMING.sting;
 
   return (
     <BrandFontsProvider>

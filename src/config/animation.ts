@@ -49,7 +49,7 @@ export const TIMING = {
     bellRingFrame: 78,
     exitStart: 125,
   },
-  final: {
+  sting: {
     durationInFrames: 150, // 5s @ 30fps single-scene sting
     fadeInFrames: 12,
     crestStart: 8,

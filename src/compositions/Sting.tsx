@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, Sequence, staticFile} from 'remotion';
 import {BRAND} from '../config/brand';
 import {TIMING} from '../config/animation';
 import {BrandFontsProvider} from '../components/branding/BrandTypography';
@@ -14,7 +14,11 @@ import {BlackFadeTransition} from '../components/transitions/BlackFadeTransition
 import {ChannelLowerThirdVideo} from './ChannelLowerThirdVideo';
 import {SubscribeNudgeVideo} from './SubscribeNudgeVideo';
 
-export const Sting: React.FC = () => {
+export interface StingProps {
+  enableSfx?: boolean;
+}
+
+export const Sting: React.FC<StingProps> = ({enableSfx = true}) => {
   const {
     durationInFrames,
     fadeInFrames,
@@ -22,7 +26,7 @@ export const Sting: React.FC = () => {
     lowerThirdStart,
     subscribeStart,
     fadeOutStart,
-  } = TIMING.final;
+  } = TIMING.sting;
 
   return (
     <BrandFontsProvider>
@@ -69,6 +73,29 @@ export const Sting: React.FC = () => {
           fadeOutStart={fadeOutStart}
           durationInFrames={durationInFrames}
         />
+
+        {enableSfx && (
+          <>
+            <Sequence from={crestStart} durationInFrames={24}>
+              <Audio
+                src={staticFile('assets/audio/whoosh.wav')}
+                volume={(f) => interpolate(f, [0, 6, 24], [0, 0.25, 0], {extrapolateRight: 'clamp'})}
+              />
+            </Sequence>
+            <Sequence from={72} durationInFrames={10}>
+              <Audio src={staticFile('assets/audio/tick.wav')} volume={0.3} />
+            </Sequence>
+            <Sequence from={92} durationInFrames={10}>
+              <Audio src={staticFile('assets/audio/click.wav')} volume={0.35} />
+            </Sequence>
+            <Sequence from={110} durationInFrames={20}>
+              <Audio
+                src={staticFile('assets/audio/ding.wav')}
+                volume={(f) => interpolate(f, [0, 15, 20], [0.3, 0.25, 0], {extrapolateRight: 'clamp'})}
+              />
+            </Sequence>
+          </>
+        )}
       </AbsoluteFill>
     </BrandFontsProvider>
   );

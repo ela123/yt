@@ -9,13 +9,13 @@ export const RESOLUTIONS = {
 export const COMPOSITIONS = {
   Sting: {
     id: 'Sting',
-    durationInFrames: TIMING.final.durationInFrames,
+    durationInFrames: TIMING.sting.durationInFrames,
     fps: FPS,
     ...RESOLUTIONS.hd1080,
   },
   StingVertical: {
     id: 'StingVertical',
-    durationInFrames: TIMING.final.durationInFrames,
+    durationInFrames: TIMING.sting.durationInFrames,
     fps: FPS,
     ...RESOLUTIONS.vertical1080,
   },

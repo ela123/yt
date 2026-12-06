@@ -11,6 +11,7 @@ import {Vignette} from '../components/effects/Vignette';
 import {FilmGrain} from '../components/effects/FilmGrain';
 import {LightSweep} from '../components/transitions/LightSweep';
 import {BlackFadeTransition} from '../components/transitions/BlackFadeTransition';
+import {ElevioSubscribe} from '../components/engagement/ElevioSubscribe';
 
 export interface StingProps {
   enableSfx?: boolean;
@@ -21,6 +22,7 @@ export const Sting: React.FC<StingProps> = ({enableSfx = true}) => {
     durationInFrames,
     fadeInFrames,
     crestStart,
+    subscribeStart,
     fadeOutStart,
   } = TIMING.sting;
 
@@ -44,6 +46,21 @@ export const Sting: React.FC<StingProps> = ({enableSfx = true}) => {
             }}
           >
             <ElevioLogo delay={0} size={115} showWordmark />
+          </AbsoluteFill>
+        </Sequence>
+
+        <Sequence
+          from={subscribeStart}
+          durationInFrames={fadeOutStart - subscribeStart}
+        >
+          <AbsoluteFill
+            style={{
+              justifyContent: 'flex-end',
+              alignItems: 'center',
+              paddingBottom: 96,
+            }}
+          >
+            <ElevioSubscribe sound={enableSfx} />
           </AbsoluteFill>
         </Sequence>
 

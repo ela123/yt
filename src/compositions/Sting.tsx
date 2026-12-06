@@ -11,8 +11,7 @@ import {Vignette} from '../components/effects/Vignette';
 import {FilmGrain} from '../components/effects/FilmGrain';
 import {LightSweep} from '../components/transitions/LightSweep';
 import {BlackFadeTransition} from '../components/transitions/BlackFadeTransition';
-import {ChannelLowerThirdVideo} from './ChannelLowerThirdVideo';
-import {SubscribeNudgeVideo} from './SubscribeNudgeVideo';
+import {YouTubeSubscribeNudge} from '../components/engagement/YouTubeSubscribeNudge';
 
 export interface StingProps {
   enableSfx?: boolean;
@@ -23,7 +22,6 @@ export const Sting: React.FC<StingProps> = ({enableSfx = true}) => {
     durationInFrames,
     fadeInFrames,
     crestStart,
-    lowerThirdStart,
     subscribeStart,
     fadeOutStart,
   } = TIMING.sting;
@@ -52,17 +50,18 @@ export const Sting: React.FC<StingProps> = ({enableSfx = true}) => {
         </Sequence>
 
         <Sequence
-          from={lowerThirdStart}
-          durationInFrames={durationInFrames - lowerThirdStart}
-        >
-          <ChannelLowerThirdVideo />
-        </Sequence>
-
-        <Sequence
           from={subscribeStart}
-          durationInFrames={durationInFrames - subscribeStart}
+          durationInFrames={fadeOutStart - subscribeStart}
         >
-          <SubscribeNudgeVideo />
+          <AbsoluteFill
+            style={{
+              justifyContent: 'flex-end',
+              alignItems: 'center',
+              paddingBottom: 40,
+            }}
+          >
+            <YouTubeSubscribeNudge speed={1.25} sound={false} />
+          </AbsoluteFill>
         </Sequence>
 
         <LightSweep delay={36} duration={36} opacity={0.2} />
@@ -82,16 +81,13 @@ export const Sting: React.FC<StingProps> = ({enableSfx = true}) => {
                 volume={(f) => interpolate(f, [0, 6, 24], [0, 0.25, 0], {extrapolateRight: 'clamp'})}
               />
             </Sequence>
-            <Sequence from={72} durationInFrames={10}>
-              <Audio src={staticFile('assets/audio/tick.wav')} volume={0.3} />
+            <Sequence from={subscribeStart + Math.round(61 / 1.25)} durationInFrames={12}>
+              <Audio src={staticFile('assets/audio/click.wav')} volume={0.5} />
             </Sequence>
-            <Sequence from={92} durationInFrames={10}>
-              <Audio src={staticFile('assets/audio/click.wav')} volume={0.35} />
-            </Sequence>
-            <Sequence from={110} durationInFrames={20}>
+            <Sequence from={subscribeStart + Math.round(81 / 1.25)} durationInFrames={39}>
               <Audio
                 src={staticFile('assets/audio/ding.wav')}
-                volume={(f) => interpolate(f, [0, 15, 20], [0.3, 0.25, 0], {extrapolateRight: 'clamp'})}
+                volume={(f) => interpolate(f, [0, 39], [0.28, 0], {extrapolateRight: 'clamp'})}
               />
             </Sequence>
           </>

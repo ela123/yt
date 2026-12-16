@@ -1,10 +1,10 @@
 import React from 'react';
-import {AbsoluteFill, Sequence} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, Sequence, staticFile} from 'remotion';
 import {BRAND} from '../config/brand';
 import {TIMING} from '../config/animation';
 import {BrandFontsProvider} from '../components/branding/BrandTypography';
-import {ElevioLogo} from '../components/branding/ElevioLogo';
-import {PhilosopherArtwork} from '../components/branding/PhilosopherArtwork';
+import {ChampionMindsLogo} from '../components/branding/ChampionMindsLogo';
+import {ChampionBackdrop} from '../components/branding/ChampionBackdrop';
 import {TextReveal} from '../components/typography/TextReveal';
 import {AudioReactiveGlow} from '../components/effects/AudioReactiveGlow';
 import {ParticleField} from '../components/effects/ParticleField';
@@ -20,14 +20,14 @@ export const MainIntro: React.FC = () => {
   return (
     <BrandFontsProvider>
       <AbsoluteFill style={{background: BRAND.gradients.obsidian}}>
-        <PhilosopherArtwork
-          opacity={0.34}
+        <ChampionBackdrop
+          opacity={0.28}
           scaleFrom={1.0}
           scaleTo={1.08}
           durationInFrames={durationInFrames}
         />
-        <AudioReactiveGlow intensity={0.14} />
-        <ParticleField count={26} opacity={0.32} />
+        <AudioReactiveGlow intensity={0.16} />
+        <ParticleField count={28} opacity={0.34} />
 
         <Sequence from={crestStart}>
           <AbsoluteFill
@@ -38,21 +38,19 @@ export const MainIntro: React.FC = () => {
               gap: 28,
             }}
           >
-            <ElevioLogo delay={0} size={115} showWordmark />
+            <ChampionMindsLogo delay={0} size={136} showWordmark />
             <TextReveal
               text={BRAND.tagline}
               delay={taglineStart - crestStart}
               duration={32}
-              fontSize={28}
-              serif
-              italic
-              letterSpacing="0.12em"
-              color={BRAND.colors.softSilver}
+              fontSize={26}
+              letterSpacing="0.1em"
+              color={BRAND.colors.pureWhite}
             />
           </AbsoluteFill>
         </Sequence>
 
-        <LightSweep delay={70} duration={42} opacity={0.18} />
+        <LightSweep delay={70} duration={42} opacity={0.2} />
         <Vignette intensity={0.88} />
         <FilmGrain opacity={0.04} />
         <BlackFadeTransition
@@ -60,6 +58,17 @@ export const MainIntro: React.FC = () => {
           fadeOutStart={fadeOutStart}
           durationInFrames={durationInFrames}
         />
+
+        <Sequence from={crestStart} durationInFrames={28}>
+          <Audio
+            src={staticFile('assets/audio/whoosh.wav')}
+            volume={(f) =>
+              interpolate(f, [0, 8, 28], [0, 0.25, 0], {
+                extrapolateRight: 'clamp',
+              })
+            }
+          />
+        </Sequence>
       </AbsoluteFill>
     </BrandFontsProvider>
   );

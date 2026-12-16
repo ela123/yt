@@ -3,8 +3,8 @@ import {AbsoluteFill, Sequence} from 'remotion';
 import {BRAND} from '../config/brand';
 import {TIMING} from '../config/animation';
 import {BrandFontsProvider} from '../components/branding/BrandTypography';
-import {ElevioLogo} from '../components/branding/ElevioLogo';
-import {PhilosopherArtwork} from '../components/branding/PhilosopherArtwork';
+import {ChampionMindsLogo} from '../components/branding/ChampionMindsLogo';
+import {ChampionBackdrop} from '../components/branding/ChampionBackdrop';
 import {TextReveal} from '../components/typography/TextReveal';
 import {SubscribeButton} from '../components/engagement/SubscribeButton';
 import {LikeAnimation} from '../components/engagement/LikeAnimation';
@@ -22,28 +22,29 @@ export const MainOutro: React.FC = () => {
   return (
     <BrandFontsProvider>
       <AbsoluteFill style={{background: BRAND.gradients.chiaroscuro}}>
-        <PhilosopherArtwork
-          opacity={0.28}
-          alignRight
+        <ChampionBackdrop
+          opacity={0.22}
+          scaleFrom={1.02}
+          scaleTo={1.09}
           durationInFrames={durationInFrames}
         />
-        <ParticleField count={20} opacity={0.24} />
+        <ParticleField count={22} opacity={0.28} />
 
         <AbsoluteFill
           style={{
-            padding: '80px 100px',
+            padding: '72px 100px',
             justifyContent: 'space-between',
           }}
         >
           {/* Top Bar */}
           <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-            <ElevioLogo delay={8} size={56} showWordmark={false} />
+            <ChampionMindsLogo delay={8} size={64} showWordmark={false} />
             <TextReveal
               text={BRAND.handle}
               delay={18}
               fontSize={16}
-              letterSpacing="0.28em"
-              color={BRAND.colors.softSilver}
+              letterSpacing="0.22em"
+              color={BRAND.colors.goldBright}
             />
           </div>
 
@@ -59,13 +60,14 @@ export const MainOutro: React.FC = () => {
                 margin: '0 auto',
               }}
             >
-              {['NEXT ESSAY', 'RECOMMENDED'].map((label) => (
+              {['NEXT STRATEGY', 'RECOMMENDED'].map((label) => (
                 <div
                   key={label}
                   style={{
                     aspectRatio: '16 / 9',
                     border: `1px solid ${BRAND.colors.hairline}`,
-                    backgroundColor: 'rgba(17, 17, 17, 0.72)',
+                    borderRadius: 16,
+                    backgroundColor: 'rgba(11, 18, 34, 0.72)',
                     display: 'flex',
                     alignItems: 'flex-end',
                     padding: 24,
@@ -75,8 +77,9 @@ export const MainOutro: React.FC = () => {
                     style={{
                       fontFamily: BRAND.fonts.body,
                       fontSize: 13,
+                      fontWeight: 600,
                       letterSpacing: '0.24em',
-                      color: BRAND.colors.softSilver,
+                      color: BRAND.colors.goldBright,
                     }}
                   >
                     {label}

@@ -1,6 +1,8 @@
-# AETHER — YouTube Motion Graphics
+# CHAMPION MINDS — YouTube Motion Graphics
 
-A Remotion + React + TypeScript motion-graphics system for the **AETHER** YouTube channel (`@AETHER`).
+A Remotion + React + TypeScript motion-graphics system for the **Champion Minds** YouTube channel (`@ChampionMinds`).
+
+> Welcome to Champion Minds — your space for sharp focus, smart habits, and real personal growth. No fluff, just practical mindset shifts and clear strategies to help you think better and win every day. Subscribe and level up your mind.
 
 ## Setup
 
@@ -10,7 +12,7 @@ npm install
 
 ## Development & Preview
 
-Start Remotion Studio to preview `FinalVideo` and individual compositions (in the `Parts-Preview` folder):
+Start Remotion Studio to preview `Sting`, `StingVertical`, `MainIntro`, and `MainOutro`:
 
 ```bash
 npm run dev
@@ -22,16 +24,11 @@ Type-check the project:
 npm run build
 ```
 
-## Render Final Video
-
-Render the single unified video (`FinalVideo`) to `out/final.mp4`:
+## Render Compositions
 
 ```bash
 npm run render
+npm run render:vertical
+npm run render:intro
+npm run render:outro
 ```
-
-## Customization
-
-- **Brand & Look**: Edit [src/config/brand.ts](src/config/brand.ts) (channel name, tagline, handle, colors, gradients, fonts, and asset paths).
-- **Timing & Springs**: Edit [src/config/animation.ts](src/config/animation.ts) (`TIMING` and `SPRING_CONFIGS`).
-- **Master Timeline**: Edit [src/compositions/FinalVideo.tsx](src/compositions/FinalVideo.tsx).

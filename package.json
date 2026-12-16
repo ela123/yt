@@ -7,8 +7,10 @@
     "dev": "remotion studio",
     "studio": "remotion studio",
     "build": "tsc --noEmit",
-    "render": "remotion render Sting out/elevio-sting.mp4 --codec=h264",
-    "render:vertical": "remotion render StingVertical out/elevio-sting-vertical.mp4 --codec=h264",
+    "render": "remotion render Sting out/champion-minds-sting.mp4 --codec=h264",
+    "render:vertical": "remotion render StingVertical out/champion-minds-sting-vertical.mp4 --codec=h264",
+    "render:intro": "remotion render MainIntro out/champion-minds-intro.mp4 --codec=h264",
+    "render:outro": "remotion render MainOutro out/champion-minds-outro.mp4 --codec=h264",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

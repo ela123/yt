@@ -47,8 +47,8 @@ const DUST_PARTICLES = Array.from({length: 14}, (_, i) => {
 export const ElevioSubscribe: React.FC<ElevioSubscribeProps> = ({
   channelName = BRAND.name,
   handle = BRAND.handle,
-  tagline = BRAND.tagline || 'Think deeper. Grow further.',
-  avatarSrc = 'assets/branding/profile.jpg',
+  tagline = BRAND.tagline,
+  avatarSrc = BRAND.assets.profile,
   sound = true,
   width = 820,
 }) => {
@@ -368,9 +368,9 @@ export const ElevioSubscribe: React.FC<ElevioSubscribeProps> = ({
           <div
             style={{
               fontFamily: BRAND.fonts.display,
-              fontSize: 28,
-              fontWeight: 600,
-              letterSpacing: '0.28em',
+              fontSize: 24,
+              fontWeight: 700,
+              letterSpacing: '0.12em',
               color: BRAND.colors.pureWhite,
               lineHeight: 1.1,
               clipPath: `inset(0 ${100 - titleWipe}% 0 0)`,
@@ -445,7 +445,7 @@ export const ElevioSubscribe: React.FC<ElevioSubscribeProps> = ({
                 padding: '12px 26px',
                 borderRadius: 999,
                 backgroundColor: isSubscribed
-                  ? BRAND.colors.pureWhite
+                  ? BRAND.colors.goldBright
                   : BRAND.colors.charcoal,
                 color: isSubscribed
                   ? BRAND.colors.deepBlack

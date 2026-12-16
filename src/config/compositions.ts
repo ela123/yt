@@ -19,4 +19,16 @@ export const COMPOSITIONS = {
     fps: FPS,
     ...RESOLUTIONS.vertical1080,
   },
+  MainIntro: {
+    id: 'MainIntro',
+    durationInFrames: TIMING.intro.durationInFrames,
+    fps: FPS,
+    ...RESOLUTIONS.hd1080,
+  },
+  MainOutro: {
+    id: 'MainOutro',
+    durationInFrames: TIMING.outro.durationInFrames,
+    fps: FPS,
+    ...RESOLUTIONS.hd1080,
+  },
 } as const;
